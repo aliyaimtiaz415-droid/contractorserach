@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KONEIndia – Elevator & Lift Contractor Directory</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+--primary: #0a2e6e;
+--accent: #f5a800;
+--accent2: #e8450a;
+--light: #f4f7fc;
+--white: #ffffff;
+--text: #1a1a2e;
+--muted: #5f6880;
+--border: #d6dce8;
+--success: #1d8a4e;
+--card-shadow: 0 4px 24px rgba(10,46,110,0.10);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Nunito', sans-serif; background: var(--light); color: var(--text); }
+
+/* ===== HEADER ===== */
+header { background: var(--primary); position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 16px rgba(0,0,0,0.18); }
+.top-bar { background: var(--accent2); text-align: center; font-size: 12.5px; color: #fff; padding: 5px 16px; letter-spacing: 0.5px; }
+.nav-inner { max-width: 1280px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; height: 64px; }
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.logo-icon { width: 40px; height: 40px; background: var(--accent); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 800; color: var(--primary); font-family: 'Rajdhani', sans-serif; }
+.logo-text { color: #fff; font-family: 'Rajdhani', sans-serif; font-size: 24px; font-weight: 700; line-height: 1.1; }
+.logo-text span { color: var(--accent); }
+.nav-links { display: flex; gap: 6px; align-items: center; }
+.nav-links a { color: rgba(255,255,255,0.85); text-decoration: none; font-size: 14px; font-weight: 600; padding: 7px 13px; border-radius: 6px; transition: background 0.2s, color 0.2s; }
+.nav-links a:hover { background: rgba(255,255,255,0.12); color: #fff; }
+.login-btn { display: flex; align-items: center; gap: 8px; background: #fff; color: var(--primary); border: none; border-radius: 7px; padding: 7px 14px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: 'Nunito', sans-serif; transition: box-shadow 0.2s; white-space: nowrap; }
+.login-btn:hover { box-shadow: 0 2px 12px rgba(0,0,0,0.18); }
+.user-menu { position: relative; }
+.user-avatar-placeholder { width: 36px; height: 36px; border-radius: 50%; background: var(--accent); border: 2px solid var(--accent); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px; color: var(--primary); cursor: pointer; }
+.user-dropdown { position: absolute; top: 44px; right: 0; background: #fff; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.18); min-width: 220px; z-index: 200; border: 1.5px solid var(--border); overflow: hidden; display: none; }
+.user-dropdown.open { display: block; }
+.ud-header { background: var(--primary); padding: 16px; color: #fff; }
+.ud-name { font-weight: 800; font-size: 15px; }
+.ud-email { font-size: 12px; color: rgba(255,255,255,0.7); margin-top: 2px; }
+.ud-item { display: flex; align-items: center; gap: 10px; padding: 12px 16px; font-size: 13px; font-weight: 600; color: var(--text); cursor: pointer; border-bottom: 1px solid var(--border); transition: background 0.15s; }
+.ud-item:hover { background: var(--light); }
+.ud-item:last-child { border-bottom: none; color: #c0392b; }
+
+/* ===== MODAL ===== */
+.modal-overlay { position: fixed; inset: 0; background: rgba(10,20,50,0.55); z-index: 300; display: none; align-items: center; justify-content: center; backdrop-filter: blur(3px); }
+.modal-overlay.open { display: flex; }
+.modal { background: #fff; border-radius: 20px; box-shadow: 0 20px 60px rgba(0,0,0,0.25); padding: 40px 36px; max-width: 420px; width: 90%; text-align: center; position: relative; }
+.modal-close { position: absolute; top: 14px; right: 16px; background: none; border: none; font-size: 22px; cursor: pointer; color: var(--muted); }
+.modal-logo { font-family: 'Rajdhani', sans-serif; font-size: 28px; font-weight: 700; color: var(--primary); margin-bottom: 6px; }
+.modal-logo span { color: var(--accent2); }
+.modal-sub { font-size: 14px; color: var(--muted); margin-bottom: 28px; }
+.google-btn { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; background: #fff; border: 2px solid var(--border); border-radius: 10px; padding: 13px 20px; font-size: 15px; font-weight: 700; color: var(--text); cursor: pointer; font-family: 'Nunito', sans-serif; transition: box-shadow 0.2s, border-color 0.2s; margin-bottom: 12px; }
+.google-btn:hover { border-color: #4285f4; box-shadow: 0 4px 16px rgba(66,133,244,0.15); }
+.google-icon { width: 22px; height: 22px; }
+.divider-or { display: flex; align-items: center; gap: 10px; margin: 16px 0; color: var(--muted); font-size: 13px; }
+.divider-or::before, .divider-or::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+.modal-input { width: 100%; border: 1.5px solid var(--border); border-radius: 8px; padding: 11px 13px; font-size: 14px; font-family: 'Nunito', sans-serif; margin-bottom: 10px; outline: none; transition: border 0.2s; }
+.modal-input:focus { border-color: var(--primary); }
+.modal-submit { width: 100%; background: var(--primary); color: #fff; border: none; border-radius: 9px; padding: 13px; font-size: 15px; font-weight: 700; cursor: pointer; font-family: 'Nunito', sans-serif; transition: background 0.2s; margin-top: 4px; }
+.modal-submit:hover { background: var(--accent2); }
+.modal-switch { font-size: 13px; color: var(--muted); margin-top: 14px; }
+.modal-switch a { color: var(--primary); font-weight: 700; cursor: pointer; text-decoration: none; }
+
+/* ===== PROFILE MODAL ===== */
+.profile-section { background: linear-gradient(135deg, var(--primary), #1a4fa0); padding: 30px; border-radius: 14px; color: #fff; margin-bottom: 20px; display: flex; align-items: center; gap: 18px; }
+.profile-avatar-big-ph { width: 72px; height: 72px; border-radius: 50%; background: var(--accent); border: 3px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 800; color: var(--primary); flex-shrink: 0; }
+.profile-name { font-size: 22px; font-weight: 800; font-family: 'Rajdhani', sans-serif; }
+.profile-email-sm { font-size: 13px; color: rgba(255,255,255,0.75); margin-top: 3px; }
+.profile-meta { font-size: 12px; color: rgba(255,255,255,0.6); margin-top: 6px; }
+.profile-field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 14px; }
+.profile-field label { font-size: 11.5px; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px; }
+.profile-field input, .profile-field select, .profile-field textarea { border: 1.5px solid var(--border); border-radius: 8px; padding: 10px 13px; font-size: 14px; font-family: 'Nunito', sans-serif; outline: none; transition: border 0.2s; }
+.profile-field input:focus, .profile-field select:focus, .profile-field textarea:focus { border-color: var(--primary); }
+.profile-field textarea { resize: vertical; min-height: 80px; }
+.profile-save { width: 100%; background: var(--primary); color: #fff; border: none; border-radius: 9px; padding: 12px; font-size: 15px; font-weight: 700; cursor: pointer; font-family: 'Nunito', sans-serif; transition: background 0.2s; margin-top: 4px; }
+.profile-save:hover { background: var(--accent2); }
+.profile-modal-inner { max-height: 80vh; overflow-y: auto; }
+
+/* ===== HERO ===== */
+.hero { background: linear-gradient(135deg, #0a2e6e 0%, #1a4fa0 60%, #0e3c7e 100%); padding: 54px 20px 0; text-align: center; position: relative; overflow: hidden; }
+.hero::before { content: ''; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); }
+.hero h1 { font-family: 'Rajdhani', sans-serif; font-size: clamp(26px, 4vw, 46px); color: #fff; font-weight: 700; margin-bottom: 10px; position: relative; }
+.hero h1 span { color: var(--accent); }
+.hero p { color: rgba(255,255,255,0.80); font-size: 16px; margin-bottom: 28px; position: relative; }
+
+/* ===== SEARCH BAR ===== */
+.search-box { background: #fff; border-radius: 14px; box-shadow: 0 8px 40px rgba(0,0,0,0.22); max-width: 680px; margin: 0 auto; padding: 16px 18px; display: flex; flex-wrap: wrap; gap: 10px; position: relative; z-index: 2; }
+.search-group { flex: 1 1 180px; display: flex; flex-direction: column; gap: 4px; }
+.search-group label { font-size: 11px; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 0.6px; }
+.search-group select { border: 1.5px solid var(--border); border-radius: 7px; padding: 9px 12px; font-size: 14px; font-family: 'Nunito', sans-serif; color: var(--text); background: #fff; outline: none; transition: border 0.2s; width: 100%; }
+.search-group select:focus { border-color: var(--primary); }
+.search-btn { background: var(--accent2); color: #fff; border: none; border-radius: 8px; padding: 12px 24px; font-size: 15px; font-weight: 700; cursor: pointer; font-family: 'Nunito', sans-serif; align-self: flex-end; transition: background 0.2s, transform 0.1s; white-space: nowrap; }
+.search-btn:hover { background: #c73a07; transform: translateY(-1px); }
+.live-btn { background: #1d8a4e; color: #fff; border: none; border-radius: 8px; padding: 12px 20px; font-size: 14px; font-weight: 700; cursor: pointer; font-family: 'Nunito', sans-serif; align-self: flex-end; transition: background 0.2s; white-space: nowrap; display: flex; align-items: center; gap: 6px; }
+.live-btn:hover { background: #155f36; }
+.live-dot { width: 8px; height: 8px; background: #7dffb3; border-radius: 50%; animation: blink 1.2s infinite; }
+@keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0.2;} }
+
+/* ===== BROWSE BY STATE ===== */
+.states-hero-section { background: var(--primary); padding: 26px 20px 30px; }
+.states-hero-inner { max-width: 980px; margin: 0 auto; }
+.states-hero-title { font-family: 'Rajdhani', sans-serif; font-size: 18px; font-weight: 700; color: #fff; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+.states-hero-title span { color: var(--accent); }
+.states-scroll { display: flex; flex-wrap: wrap; gap: 8px; }
+.state-chip { background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.20); border-radius: 20px; padding: 6px 14px; cursor: pointer; transition: background 0.2s, border-color 0.2s; display: inline-flex; align-items: center; gap: 6px; }
+.state-chip:hover { background: var(--accent); border-color: var(--accent); }
+.state-chip .sc-name { font-size: 12.5px; font-weight: 700; color: #fff; }
+.state-chip .sc-count { font-size: 10.5px; color: rgba(255,255,255,0.60); }
+.state-chip:hover .sc-count, .state-chip:hover .sc-name { color: var(--primary); }
+
+/* ===== DATA DISCLAIMER ===== */
+.data-disclaimer { background: linear-gradient(135deg, #fffbea, #fff8d6); border: 1.5px solid #f5d742; border-radius: 10px; padding: 11px 16px; margin-bottom: 18px; display: flex; align-items: flex-start; gap: 10px; font-size: 12.5px; color: #6b4a00; line-height: 1.55; }
+.data-disclaimer strong { color: #4a3200; }
+
+/* ===== LIVE SEARCH MODAL ===== */
+.live-modal { max-width: 680px !important; text-align: left !important; }
+.live-search-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 8px; max-height: 55vh; overflow-y: auto; padding: 2px; margin-top: 14px; }
+.live-item { border: 1.5px solid var(--border); border-radius: 10px; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; transition: border-color 0.2s, box-shadow 0.2s; background: #fff; }
+.live-item:hover { border-color: var(--primary); box-shadow: 0 2px 10px rgba(10,46,110,0.10); }
+.live-item-left { display: flex; align-items: center; gap: 9px; }
+.live-item-icon { font-size: 22px; }
+.live-item-name { font-size: 13px; font-weight: 800; color: var(--primary); }
+.live-item-type { font-size: 10.5px; color: var(--muted); margin-top: 1px; }
+.live-open-btn { display: inline-flex; align-items: center; gap: 4px; background: var(--primary); color: #fff; padding: 6px 13px; border-radius: 6px; font-size: 12px; font-weight: 700; text-decoration: none; white-space: nowrap; transition: background 0.15s; }
+.live-open-btn:hover { background: var(--accent2); }
+
+/* ===== KEYWORDS STRIP ===== */
+.keywords-strip { background: #0d3580; padding: 14px 20px; overflow-x: auto; white-space: nowrap; -webkit-overflow-scrolling: touch; }
+.keywords-strip::-webkit-scrollbar { height: 4px; }
+.keywords-strip::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 4px; }
+.kw-tag { display: inline-block; background: rgba(255,255,255,0.10); color: rgba(255,255,255,0.90); border: 1px solid rgba(255,255,255,0.18); border-radius: 20px; padding: 5px 14px; margin-right: 8px; font-size: 12.5px; cursor: pointer; transition: background 0.2s; }
+.kw-tag:hover { background: var(--accent); color: var(--primary); border-color: var(--accent); }
+
+/* ===== SECTION TITLES ===== */
+.sec-title { font-family: 'Rajdhani', sans-serif; font-size: 28px; font-weight: 700; color: var(--primary); margin-bottom: 6px; }
+.sec-title span { color: var(--accent2); }
+.sec-sub { color: var(--muted); font-size: 14px; margin-bottom: 28px; }
+.divider { width: 54px; height: 4px; background: var(--accent); border-radius: 3px; margin: 8px 0 22px; }
+
+/* ===== HOW IT WORKS ===== */
+.how-section { padding: 50px 20px; background: #fff; }
+.how-inner { max-width: 1100px; margin: 0 auto; }
+.steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; margin-top: 28px; }
+.step-card { text-align: center; padding: 28px 20px; border-radius: 12px; background: var(--light); border: 1.5px solid var(--border); }
+.step-num { width: 52px; height: 52px; border-radius: 50%; background: var(--primary); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 800; font-family: 'Rajdhani', sans-serif; margin: 0 auto 14px; }
+.step-card h4 { font-size: 15px; font-weight: 700; color: var(--primary); margin-bottom: 6px; }
+.step-card p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+/* ===== FILTER SIDEBAR ===== */
+.main-layout { display: flex; gap: 24px; max-width: 1280px; margin: 0 auto; padding: 0 20px 50px; }
+.sidebar { width: 230px; flex-shrink: 0; background: #fff; border-radius: 12px; box-shadow: var(--card-shadow); padding: 20px; border: 1.5px solid var(--border); height: fit-content; position: sticky; top: 80px; }
+.sidebar h3 { font-size: 15px; font-weight: 700; color: var(--primary); margin-bottom: 14px; }
+.filter-group { margin-bottom: 18px; }
+.filter-group label { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 8px; }
+.filter-group select, .filter-group input { width: 100%; border: 1.5px solid var(--border); border-radius: 7px; padding: 8px 10px; font-size: 13px; font-family: 'Nunito', sans-serif; color: var(--text); outline: none; background: #fafbfd; }
+.filter-group select:focus, .filter-group input:focus { border-color: var(--primary); }
+.checkbox-group { display: flex; flex-direction: column; gap: 8px; }
+.checkbox-group label { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text); cursor: pointer; font-weight: 600; }
+.checkbox-group input[type=checkbox] { accent-color: var(--primary); width: 15px; height: 15px; }
+.apply-filter { width: 100%; background: var(--primary); color: #fff; border: none; border-radius: 7px; padding: 10px; font-size: 14px; font-weight: 700; cursor: pointer; font-family: 'Nunito', sans-serif; transition: background 0.2s; margin-top: 6px; }
+.apply-filter:hover { background: var(--accent2); }
+
+/* ===== B2B RESULTS ===== */
+.b2b-results-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.b2b-result-card { background: #fff; border: 1.5px solid var(--border); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 8px; transition: border-color 0.2s, box-shadow 0.2s; }
+.b2b-result-card:hover { border-color: var(--primary); box-shadow: 0 2px 10px rgba(10,46,110,0.10); }
+.b2b-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.b2b-card-left { display: flex; align-items: center; gap: 9px; }
+.b2b-card-icon { font-size: 20px; }
+.b2b-card-name { font-size: 12.5px; font-weight: 800; color: var(--primary); }
+.b2b-card-loc { font-size: 10.5px; color: var(--muted); margin-top: 1px; }
+.b2b-card-count { font-size: 11px; color: var(--success); font-weight: 700; background: #e6f8ef; border-radius: 6px; padding: 2px 7px; display: inline-block; margin-top: 2px; }
+.b2b-visit-btn { display: inline-flex; align-items: center; gap: 3px; background: var(--primary); color: #fff; padding: 5px 11px; border-radius: 6px; font-size: 11.5px; font-weight: 700; text-decoration: none; white-space: nowrap; transition: background 0.15s; flex-shrink: 0; }
+.b2b-visit-btn:hover { background: var(--accent2); }
+
+/* ===== PLATFORMS SECTION ===== */
+.platforms-section { padding: 50px 20px; background: #fff; }
+.platforms-inner { max-width: 1280px; margin: 0 auto; }
+.platform-tabs { display: flex; gap: 10px; margin-bottom: 22px; flex-wrap: wrap; }
+.ptab { padding: 8px 20px; border: 1.5px solid var(--border); border-radius: 20px; background: #fff; color: var(--muted); font-size: 13px; font-weight: 700; cursor: pointer; font-family: 'Nunito', sans-serif; transition: all 0.2s; }
+.ptab.active, .ptab:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+.platforms-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 14px; margin-top: 20px; }
+.platform-card { border: 1.5px solid var(--border); border-radius: 12px; padding: 16px 12px; text-align: center; transition: box-shadow 0.2s, border-color 0.2s, transform 0.2s; background: #fff; display: flex; flex-direction: column; }
+.platform-card:hover { border-color: var(--primary); box-shadow: 0 4px 16px rgba(10,46,110,0.12); transform: translateY(-2px); }
+.platform-icon { font-size: 26px; margin-bottom: 7px; }
+.platform-name { font-size: 13px; font-weight: 800; color: var(--primary); }
+.platform-desc { font-size: 11px; color: var(--muted); margin-top: 4px; line-height: 1.4; flex: 1; }
+.platform-count { font-size: 11px; color: var(--success); font-weight: 700; background: #e6f8ef; border-radius: 6px; padding: 2px 8px; margin-top: 6px; display: inline-block; }
+.platform-badge { display: inline-block; font-size: 10px; background: #eef2fc; color: var(--primary); border-radius: 8px; padding: 2px 8px; margin-top: 5px; font-weight: 700; }
+.platform-badge.b2b { background: #fff4e0; color: #b86000; }
+.platform-badge.job { background: #e6f8ef; color: var(--success); }
+.platform-badge.gov { background: #f0e8ff; color: #5b21b6; }
+.platform-badge.company { background: #fee2e2; color: #b91c1c; }
+.platform-visit-btn { display: block; margin-top: 9px; background: linear-gradient(135deg, var(--primary), #1a4fa0); color: #fff; border: none; border-radius: 7px; padding: 6px 10px; font-size: 11.5px; font-weight: 700; text-decoration: none; font-family: 'Nunito', sans-serif; transition: background 0.2s; }
+.platform-visit-btn:hover { background: var(--accent2); }
+
+/* ===== FOOTER ===== */
+footer { background: #0a1f3d; color: rgba(255,255,255,0.70); padding: 40px 20px 20px; }
+.footer-inner { max-width: 1280px; margin: 0 auto; }
+.footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 28px; margin-bottom: 32px; }
+.footer-col h4 { color: #fff; font-size: 14px; font-weight: 700; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+.footer-col a { display: block; color: rgba(255,255,255,0.60); text-decoration: none; font-size: 13px; margin-bottom: 7px; transition: color 0.2s; }
+.footer-col a:hover { color: var(--accent); }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,0.10); padding-top: 18px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 12.5px; }
+.footer-logo { font-family: 'Rajdhani', sans-serif; font-size: 22px; font-weight: 700; color: #fff; margin-bottom: 10px; }
+.footer-logo span { color: var(--accent); }
+
+@media (max-width: 768px) {
+  .main-layout { flex-direction: column; }
+  .sidebar { width: 100%; position: static; }
+  .nav-links { display: none; }
+  .search-box { flex-direction: column; }
+  .search-btn, .live-btn { width: 100%; justify-content: center; }
+  .states-scroll { gap: 6px; }
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN MODAL -->
+<div class="modal-overlay" id="loginModal">
+<div class="modal">
+<button class="modal-close" onclick="closeModal('loginModal')">✕</button>
+<div class="modal-logo">KONE<span>India</span></div>
+<div class="modal-sub" id="loginModalSub">Sign in to access all features</div>
+<div id="loginModalBody">
+<button class="google-btn" onclick="loginWithGoogle()">
+<svg class="google-icon" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+Continue with Google
+</button>
+<div class="divider-or">or</div>
+<div id="emailLoginSection">
+<input class="modal-input" type="email" id="loginEmail" placeholder="Email address">
+<input class="modal-input" type="password" id="loginPassword" placeholder="Password">
+<button class="modal-submit" onclick="loginWithEmail()">Sign In</button>
+<div class="modal-switch">Don't have an account? <a onclick="switchToRegister()">Sign up</a></div>
+</div>
+<div id="emailRegisterSection" style="display:none">
+<input class="modal-input" type="text" id="regName" placeholder="Full name">
+<input class="modal-input" type="email" id="regEmail" placeholder="Email address">
+<input class="modal-input" type="password" id="regPassword" placeholder="Create password">
+<button class="modal-submit" onclick="registerWithEmail()">Create Account</button>
+<div class="modal-switch">Already have an account? <a onclick="switchToLogin()">Sign in</a></div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- PROFILE MODAL -->
+<div class="modal-overlay" id="profileModal">
+<div class="modal" style="max-width:520px;">
+<button class="modal-close" onclick="closeModal('profileModal')">✕</button>
+<div class="profile-modal-inner" id="profileModalBody"></div>
+</div>
+</div>
+
+<!-- LIVE SEARCH MODAL -->
+<div class="modal-overlay" id="liveSearchModal">
+<div class="modal live-modal" style="max-width:700px; text-align:left;">
+<button class="modal-close" onclick="closeModal('liveSearchModal')">✕</button>
+<div style="font-family:'Rajdhani',sans-serif; font-size:24px; font-weight:700; color:var(--primary); margin-bottom:4px;">🔴 Search Live on B2B Platforms</div>
+<div style="font-size:13px; color:var(--muted); margin-bottom:6px;">Opens your search directly on verified B2B marketplaces. Clicking "Open" will take you to the real website.</div>
+<div style="background:#eef2fc; border-radius:8px; padding:9px 13px; font-size:12px; color:var(--primary); font-weight:600; margin-bottom:4px;" id="liveSearchQueryBox"></div>
+<div class="live-search-grid" id="liveSearchGrid"></div>
+</div>
+</div>
+
+<div class="top-bar">🇮🇳 India's #1 Elevator & Lift Contractor Directory | Pan-India Network | Verified Contractors | Real-Time B2B Search</div>
+
+<header>
+<div class="nav-inner">
+<a href="#" class="logo">
+<div class="logo-icon">KI</div>
+<div class="logo-text">KONE<span>India</span></div>
+</a>
+<nav class="nav-links">
+<a href="#listings">Contractors</a>
+<a href="#platforms">Portals & Markets</a>
+<div class="user-menu" id="userMenuNav" style="display:none">
+<div class="user-avatar-placeholder" id="navAvatarPh" onclick="toggleUserDropdown()"></div>
+<div class="user-dropdown" id="userDropdown">
+<div class="ud-header">
+<div class="ud-name" id="ddName"></div>
+<div class="ud-email" id="ddEmail"></div>
+</div>
+<div class="ud-item" onclick="openProfileModal()">👤 My Profile</div>
+<div class="ud-item" onclick="logoutUser()">🚪 Sign Out</div>
+</div>
+</div>
+<button class="login-btn" id="loginNavBtn" onclick="openModal('loginModal')">
+<svg class="google-icon" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+Sign In
+</button>
+</nav>
+</div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+<h1>Find Trusted <span>Lift & Elevator</span> Contractors Across India</h1>
+<p>Search verified Non-OEM lift installation contractors, subcontractors &amp; erection teams by location</p>
+
+<!-- SEARCH BAR: State + City only -->
+<div class="search-box">
+  <div class="search-group" style="flex:1 1 200px;">
+    <label>State</label>
+    <select id="searchState" onchange="updateCityDropdown()">
+      <option value="">All States</option>
+      <option>Andhra Pradesh</option><option>Arunachal Pradesh</option><option>Assam</option>
+      <option>Bihar</option><option>Chhattisgarh</option><option>Goa</option>
+      <option>Gujarat</option><option>Haryana</option><option>Himachal Pradesh</option>
+      <option>Jharkhand</option><option>Karnataka</option><option>Kerala</option>
+      <option>Madhya Pradesh</option><option>Maharashtra</option><option>Manipur</option>
+      <option>Meghalaya</option><option>Mizoram</option><option>Nagaland</option>
+      <option>Odisha</option><option>Punjab</option><option>Rajasthan</option>
+      <option>Sikkim</option><option>Tamil Nadu</option><option>Telangana</option>
+      <option>Tripura</option><option>Uttar Pradesh</option><option>Uttarakhand</option>
+      <option>West Bengal</option><option>Delhi</option><option>Jammu & Kashmir</option>
+      <option>Ladakh</option><option>Chandigarh</option><option>Puducherry</option>
+    </select>
+  </div>
+  <div class="search-group" style="flex:1 1 200px;">
+    <label>City / District</label>
+    <select id="searchCity">
+      <option value="">Select City</option>
+    </select>
+  </div>
+  <button class="search-btn" onclick="doSearch()">🔍 Search</button>
+  <button class="live-btn" onclick="openLiveSearch()">
+    <span class="live-dot"></span> Search Live
+  </button>
+</div>
+</section>
+
+<!-- BROWSE BY STATE -->
+<div class="states-hero-section">
+<div class="states-hero-inner">
+<div class="states-hero-title">📍 Browse by <span>State</span></div>
+<div class="states-scroll" id="statesHeroGrid"></div>
+</div>
+</div>
+
+<!-- KEYWORDS STRIP -->
+<div class="keywords-strip">
+<span class="kw-tag" onclick="quickSearchState('Tamil Nadu')">Tamil Nadu</span>
+<span class="kw-tag" onclick="quickSearchState('Maharashtra')">Maharashtra</span>
+<span class="kw-tag" onclick="quickSearchState('Karnataka')">Karnataka</span>
+<span class="kw-tag" onclick="quickSearchState('Delhi')">Delhi</span>
+<span class="kw-tag" onclick="quickSearchState('Gujarat')">Gujarat</span>
+<span class="kw-tag" onclick="quickSearchState('Kerala')">Kerala</span>
+<span class="kw-tag" onclick="quickSearchState('Telangana')">Telangana</span>
+<span class="kw-tag" onclick="quickSearchState('West Bengal')">West Bengal</span>
+<span class="kw-tag" onclick="quickSearchState('Rajasthan')">Rajasthan</span>
+<span class="kw-tag" onclick="quickSearchState('Uttar Pradesh')">Uttar Pradesh</span>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="how-section">
+<div class="how-inner">
+<div class="sec-title">How <span>KONEIndia</span> Works</div>
+<div class="divider"></div>
+<div class="steps-grid">
+<div class="step-card"><div class="step-num">1</div><h4>Select Your Location</h4><p>Choose your state and city to find verified lift & elevator contractors near you.</p></div>
+<div class="step-card"><div class="step-num">2</div><h4>Browse B2B Platforms</h4><p>See matched B2B marketplace links specific to your selected location.</p></div>
+<div class="step-card"><div class="step-num">3</div><h4>Search Live on Platforms</h4><p>Click "Search Live" to instantly open real-time results across all major B2B marketplaces.</p></div>
+<div class="step-card"><div class="step-num">4</div><h4>Explore All Portals</h4><p>Browse B2B markets, government portals, job boards, and company directories all in one place.</p></div>
+</div>
+</div>
+</section>
+
+<!-- MAIN LISTINGS -->
+<div class="main-layout" id="listings">
+<aside class="sidebar">
+<h3>🔧 Filter Results</h3>
+<div class="filter-group">
+<label>State</label>
+<select id="filterState" onchange="updateFilterCityDropdown()">
+<option value="">All States</option>
+<option>Maharashtra</option><option>Tamil Nadu</option><option>Karnataka</option>
+<option>Delhi</option><option>Gujarat</option><option>Telangana</option>
+<option>West Bengal</option><option>Rajasthan</option><option>Uttar Pradesh</option>
+<option>Kerala</option><option>Punjab</option><option>Andhra Pradesh</option>
+</select>
+</div>
+<div class="filter-group">
+<label>City / District</label>
+<select id="filterCity">
+<option value="">All Cities</option>
+</select>
+</div>
+<div class="filter-group">
+<label>Contractor Type</label>
+<div class="checkbox-group">
+<label><input type="checkbox" checked class="ftype" value="Non-OEM Installer"> Non-OEM Installer</label>
+<label><input type="checkbox" checked class="ftype" value="Subcontractor"> Subcontractor</label>
+<label><input type="checkbox" class="ftype" value="Turnkey Contractor"> Turnkey Contractor</label>
+<label><input type="checkbox" class="ftype" value="Manpower Supplier"> Manpower Supplier</label>
+<label><input type="checkbox" class="ftype" value="Erection Team"> Erection Team</label>
+</div>
+</div>
+<button class="apply-filter" onclick="applyFilters()">Apply Filters</button>
+</aside>
+
+<div style="flex:1; min-width:0;">
+<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:10px;">
+<div>
+<div class="sec-title" style="font-size:22px;">B2B Platform Results <span id="resultCount"></span></div>
+<div style="font-size:13px; color:var(--muted);">Clicking "Visit" opens the real B2B platform website for your selected location</div>
+</div>
+</div>
+
+<div class="data-disclaimer">
+<span style="font-size:20px; flex-shrink:0;">ℹ️</span>
+<div>
+<strong>How it works:</strong> Select your State and City above then click Search. The B2B platform cards below will show direct links to search for lift &amp; elevator contractors on each platform, filtered to your location. Click <strong>"Visit"</strong> to open that platform directly.
+</div>
+</div>
+
+<div id="b2bResultsArea"></div>
+</div>
+</div>
+
+<!-- PLATFORMS SECTION -->
+<section class="platforms-section" id="platforms">
+<div class="platforms-inner">
+<div class="sec-title">All Reference <span>Platforms & Portals</span></div>
+<div class="divider"></div>
+<div class="sec-sub">India's top B2B trade marketplaces, government portals, job portals, and company directories. Click <strong>"Visit Platform"</strong> to open any platform directly.</div>
+<div class="platform-tabs">
+<button class="ptab active" onclick="switchPlatformTab(this,'all')">All Platforms</button>
+<button class="ptab" onclick="switchPlatformTab(this,'b2b')">B2B Marketplaces</button>
+<button class="ptab" onclick="switchPlatformTab(this,'gov')">Government Portals</button>
+<button class="ptab" onclick="switchPlatformTab(this,'job')">Job Portals</button>
+<button class="ptab" onclick="switchPlatformTab(this,'company')">Company Portals</button>
+</div>
+<div class="platforms-grid" id="platformsGrid"></div>
+</div>
+</section>
+
+<footer>
+<div class="footer-inner">
+<div class="footer-grid">
+<div class="footer-col">
+<div class="footer-logo">KONE<span>India</span></div>
+<p style="font-size:13px; line-height:1.7;">India's dedicated directory for lift &amp; elevator installation contractors. Search across IndiaMART, Justdial, Sulekha, TradeIndia and verified B2B platforms.</p>
+</div>
+<div class="footer-col">
+<h4>Quick Links</h4>
+<a href="#listings">B2B Platform Results</a>
+<a href="#platforms">All Platforms</a>
+</div>
+<div class="footer-col">
+<h4>Contractor Types</h4>
+<a href="#">Subcontractor</a>
+<a href="#">Turnkey Contractor</a>
+<a href="#">Manpower Supplier</a>
+<a href="#">Erection Team</a>
+<a href="#">Non-OEM Installer</a>
+</div>
+</div>
+<div class="footer-bottom">
+<span>© 2025 KONEIndia. All rights reserved.</span>
+<span>Privacy Policy | Terms of Use | Sitemap</span>
+</div>
+</div>
+</footer>
+
+<script>
+/* ===================== CITY DATA BY STATE ===================== */
+const stateCities = {
+  "Andhra Pradesh": ["Visakhapatnam","Vijayawada","Guntur","Nellore","Kurnool","Tirupati","Rajahmundry","Kakinada","Anantapur","Kadapa"],
+  "Arunachal Pradesh": ["Itanagar","Naharlagun","Pasighat","Tawang","Ziro"],
+  "Assam": ["Guwahati","Silchar","Dibrugarh","Jorhat","Nagaon","Tezpur","Bongaigaon"],
+  "Bihar": ["Patna","Gaya","Bhagalpur","Muzaffarpur","Purnia","Darbhanga","Bihar Sharif","Ara","Begusarai"],
+  "Chhattisgarh": ["Raipur","Bhilai","Durg","Bilaspur","Korba","Rajnandgaon","Raigarh"],
+  "Goa": ["Panaji","Margao","Vasco da Gama","Mapusa","Ponda"],
+  "Gujarat": ["Ahmedabad","Surat","Vadodara","Rajkot","Bhavnagar","Jamnagar","Gandhinagar","Anand","Mehsana","Bharuch","Morbi","Navsari"],
+  "Haryana": ["Gurugram","Faridabad","Panipat","Ambala","Yamunanagar","Rohtak","Hisar","Karnal","Sonipat","Panchkula"],
+  "Himachal Pradesh": ["Shimla","Dharamshala","Solan","Mandi","Kullu","Hamirpur","Una"],
+  "Jharkhand": ["Ranchi","Jamshedpur","Dhanbad","Bokaro","Deoghar","Hazaribagh","Giridih"],
+  "Karnataka": ["Bengaluru","Mysuru","Hubli","Mangaluru","Belagavi","Kalaburagi","Ballari","Vijayapura","Shivamogga","Tumakuru","Udupi","Davangere"],
+  "Kerala": ["Kochi","Thiruvananthapuram","Kozhikode","Thrissur","Kollam","Kannur","Alappuzha","Palakkad","Malappuram","Kasaragod"],
+  "Madhya Pradesh": ["Bhopal","Indore","Gwalior","Jabalpur","Ujjain","Sagar","Dewas","Satna","Ratlam","Rewa"],
+  "Maharashtra": ["Mumbai","Pune","Nagpur","Nashik","Aurangabad","Solapur","Navi Mumbai","Thane","Pimpri-Chinchwad","Amravati","Kolhapur","Sangli","Malegaon","Latur","Dhule"],
+  "Manipur": ["Imphal","Thoubal","Bishnupur","Churachandpur"],
+  "Meghalaya": ["Shillong","Tura","Jowai"],
+  "Mizoram": ["Aizawl","Lunglei","Champhai"],
+  "Nagaland": ["Kohima","Dimapur","Mokokchung"],
+  "Odisha": ["Bhubaneswar","Cuttack","Rourkela","Brahmapur","Sambalpur","Puri","Balasore"],
+  "Punjab": ["Ludhiana","Amritsar","Jalandhar","Patiala","Bathinda","Hoshiarpur","Pathankot","Mohali"],
+  "Rajasthan": ["Jaipur","Jodhpur","Udaipur","Kota","Bikaner","Ajmer","Bhilwara","Alwar","Sri Ganganagar","Sikar"],
+  "Sikkim": ["Gangtok","Namchi","Mangan"],
+  "Tamil Nadu": ["Chennai","Coimbatore","Madurai","Salem","Tiruchirappalli","Tiruppur","Vellore","Erode","Thoothukudi","Dindigul","Thanjavur","Tirunelveli","Kanchipuram","Hosur","Nagercoil"],
+  "Telangana": ["Hyderabad","Warangal","Nizamabad","Karimnagar","Khammam","Ramagundam","Mahbubnagar","Secunderabad","HITEC City"],
+  "Tripura": ["Agartala","Dharmanagar","Udaipur"],
+  "Uttar Pradesh": ["Lucknow","Kanpur","Agra","Varanasi","Prayagraj","Ghaziabad","Noida","Meerut","Bareilly","Aligarh","Moradabad","Saharanpur","Gorakhpur","Firozabad"],
+  "Uttarakhand": ["Dehradun","Haridwar","Roorkee","Rishikesh","Nainital","Haldwani"],
+  "West Bengal": ["Kolkata","Howrah","Siliguri","Asansol","Durgapur","Burdwan","Malda","Bardhaman","Salt Lake"],
+  "Delhi": ["New Delhi","Central Delhi","North Delhi","South Delhi","East Delhi","West Delhi","Dwarka","Rohini","Pitampura","Karol Bagh","Connaught Place","Lajpat Nagar","Saket","Nehru Place"],
+  "Jammu & Kashmir": ["Srinagar","Jammu","Anantnag","Sopore","Baramulla"],
+  "Ladakh": ["Leh","Kargil"],
+  "Chandigarh": ["Chandigarh","Mohali","Panchkula"],
+  "Puducherry": ["Puducherry","Karaikal","Mahe","Yanam"]
+};
+
+function updateCityDropdown() {
+  const state = document.getElementById('searchState').value;
+  const sel = document.getElementById('searchCity');
+  sel.innerHTML = '<option value="">Select City</option>';
+  if (state && stateCities[state]) {
+    stateCities[state].forEach(city => { sel.innerHTML += `<option value="${city}">${city}</option>`; });
+  }
+}
+function updateFilterCityDropdown() {
+  const state = document.getElementById('filterState').value;
+  const sel = document.getElementById('filterCity');
+  sel.innerHTML = '<option value="">All Cities</option>';
+  if (state && stateCities[state]) {
+    stateCities[state].forEach(city => { sel.innerHTML += `<option value="${city}">${city}</option>`; });
+  }
+}
+
+/* ===================== STATES DATA ===================== */
+const states = [
+  {name:"Maharashtra",count:245},{name:"Tamil Nadu",count:198},{name:"Karnataka",count:176},
+  {name:"Delhi",count:210},{name:"Gujarat",count:143},{name:"Telangana",count:132},
+  {name:"West Bengal",count:119},{name:"Rajasthan",count:98},{name:"Uttar Pradesh",count:167},
+  {name:"Kerala",count:112},{name:"Punjab",count:87},{name:"Andhra Pradesh",count:105},
+  {name:"Madhya Pradesh",count:76},{name:"Odisha",count:54},{name:"Bihar",count:43},
+  {name:"Haryana",count:88},{name:"Jharkhand",count:35},{name:"Chhattisgarh",count:28},
+  {name:"Assam",count:32},{name:"Goa",count:19},{name:"Himachal Pradesh",count:22},
+  {name:"Uttarakhand",count:31},{name:"Chandigarh",count:41},{name:"Puducherry",count:14},
+];
+
+/* ===================== B2B PLATFORMS ===================== */
+const b2bPlatforms = [
+  { name:"IndiaMART", icon:"🏭", desc:"India's largest B2B marketplace. 7 crore+ buyers.", count:"7 Crore+ Buyers", url:"https://www.indiamart.com", searchUrl:(q,city)=>`https://dir.indiamart.com/search.mp?ss=${enc(q)}&cname=${enc(city)}` },
+  { name:"TradeIndia", icon:"🔩", desc:"Verified Indian manufacturer & supplier directory.", count:"50 Lakh+ Listings", url:"https://www.tradeindia.com", searchUrl:(q,city)=>`https://www.tradeindia.com/search/?keyword=${enc(q+' '+city)}` },
+  { name:"ExportersIndia", icon:"🌐", desc:"Connects Indian exporters & manufacturers to global buyers.", count:"10 Lakh+ Suppliers", url:"https://www.exportersindia.com", searchUrl:(q,city)=>`https://www.exportersindia.com/search.php?ss=${enc(q)}` },
+  { name:"Amazon Business", icon:"🛒", desc:"Business procurement on Amazon India. GST invoicing.", count:"5 Crore+ Products", url:"https://www.amazon.in/business", searchUrl:(q,city)=>`https://www.amazon.in/s?k=${enc(q)}` },
+  { name:"Flipkart Wholesale", icon:"📦", desc:"Wholesale marketplace for bulk industrial goods.", count:"1 Crore+ SKUs", url:"https://wholesale.flipkart.com", searchUrl:(q,city)=>`https://wholesale.flipkart.com/search?q=${enc(q)}` },
+  { name:"Udaan", icon:"🏪", desc:"B2B trade platform connecting manufacturers and retailers.", count:"3 Lakh+ Sellers", url:"https://www.udaan.com", searchUrl:(q,city)=>`https://www.udaan.com` },
+  { name:"Moglix", icon:"🔧", desc:"Industrial B2B marketplace for MRO and electrical supplies.", count:"5 Lakh+ Products", url:"https://www.moglix.com", searchUrl:(q,city)=>`https://www.moglix.com/search?q=${enc(q)}` },
+  { name:"OfBusiness", icon:"🏗", desc:"Raw material marketplace for SMEs with finance options.", count:"5000+ SME Clients", url:"https://www.ofbusiness.com", searchUrl:(q,city)=>`https://www.ofbusiness.com` },
+  { name:"Tata Nexarc", icon:"🏢", desc:"Tata Group B2B platform for SME procurement.", count:"Tata Verified", url:"https://www.tatanexarc.com", searchUrl:(q,city)=>`https://www.tatanexarc.com` },
+  { name:"Pepagora", icon:"🤝", desc:"B2B marketplace for verified Indian suppliers.", count:"2 Lakh+ Suppliers", url:"https://www.pepagora.com", searchUrl:(q,city)=>`https://www.pepagora.com/search?q=${enc(q)}` },
+  { name:"Go4WorldBusiness", icon:"📤", desc:"International trade directory with India supplier listings.", count:"Global Reach", url:"https://www.go4worldbusiness.com", searchUrl:(q,city)=>`https://www.go4worldbusiness.com/suppliers/${enc(q)}.html` },
+  { name:"Power2SME", icon:"⚡", desc:"Procurement platform for SMEs — competitive raw material rates.", count:"30,000+ SMEs", url:"https://www.power2sme.com", searchUrl:(q,city)=>`https://www.power2sme.com` },
+  { name:"Anar", icon:"🔩", desc:"B2B platform for Indian SMEs — raw materials and components.", count:"1 Lakh+ Buyers", url:"https://www.anar.biz", searchUrl:(q,city)=>`https://www.anar.biz` },
+  { name:"JioMart Wholesale", icon:"🛍", desc:"Reliance's wholesale platform — industrial goods.", count:"Reliance Network", url:"https://www.jiomart.com", searchUrl:(q,city)=>`https://www.jiomart.com/search#q=${enc(q)}` },
+  { name:"Justdial", icon:"📞", desc:"India's leading local search & B2B vendor discovery platform.", count:"3 Crore+ Listings", url:"https://www.justdial.com", searchUrl:(q,city)=>`https://www.justdial.com/${city.replace(/ /g,'-')}/Lift-Elevator-Contractors` },
+  { name:"Sulekha", icon:"🔍", desc:"Service marketplace — verified providers across India.", count:"5 Crore+ Users", url:"https://www.sulekha.com", searchUrl:(q,city)=>`https://www.sulekha.com/lift-installation-services/${city.toLowerCase().replace(/ /g,'-')}` },
+  { name:"IndustryBuying", icon:"⚙️", desc:"Industrial products marketplace — MRO and electrical.", count:"6 Lakh+ Products", url:"https://www.industrybuying.com", searchUrl:(q,city)=>`https://www.industrybuying.com/search/${enc(q)}` },
+  { name:"TradeXL", icon:"📊", desc:"B2B procurement for industrial components and commodities.", count:"Pan-India Network", url:"https://www.tradexl.com", searchUrl:(q,city)=>`https://www.tradexl.com` },
+  { name:"Bizongo", icon:"📦", desc:"Industrial supply chain — vendor management automation.", count:"1500+ Brands", url:"https://www.bizongo.com", searchUrl:(q,city)=>`https://www.bizongo.com` },
+  { name:"SME Chamber India", icon:"🏛", desc:"Official MSME marketplace — networking and listings.", count:"MSME Certified", url:"https://www.smechamberofindia.com", searchUrl:(q,city)=>`https://www.smechamberofindia.com` },
+  { name:"BazarA2Z", icon:"🛒", desc:"Online B2B directory for Indian wholesale businesses.", count:"1 Lakh+ Listings", url:"https://www.bazara2z.com", searchUrl:(q,city)=>`https://www.bazara2z.com` },
+  { name:"TradeFord India", icon:"📋", desc:"India trade directory — local buyers and manufacturers.", count:"Global Trade Network", url:"https://india.tradeford.com", searchUrl:(q,city)=>`https://india.tradeford.com` },
+];
+
+/* ===================== GOVERNMENT PORTALS ===================== */
+const govPortals = [
+  { name:"Tamil Nadu – Electrical Inspectorate", icon:"🏛", desc:"Lift registration & inspection portal for Tamil Nadu.", count:"Dedicated Online Portal", url:"https://tnei.tn.gov.in" },
+  { name:"Karnataka – Electrical Inspectorate", icon:"🏛", desc:"CEI Karnataka – lift licensing & inspection.", count:"Dedicated Online Portal", url:"https://cei.karnataka.gov.in" },
+  { name:"Kerala – Electrical Inspectorate", icon:"🏛", desc:"Kerala EI – online lift registration & approvals.", count:"Dedicated Online Portal", url:"https://ei.kerala.gov.in" },
+  { name:"Maharashtra – Electrical Inspectorate", icon:"🏛", desc:"MAHCEI – lift licensing portal for Maharashtra.", count:"Dedicated Online Portal", url:"https://mahcei.org" },
+  { name:"Delhi – Electrical Inspectorate", icon:"🏛", desc:"Delhi Government lift licensing & inspection.", count:"Dedicated Online Portal", url:"https://delhi.gov.in" },
+  { name:"Gujarat – CEI", icon:"🏛", desc:"Chief Electrical Inspectorate Gujarat.", count:"Manual / Offline", url:"https://cei.gujarat.gov.in" },
+  { name:"Rajasthan – Electrical Inspectorate", icon:"🏛", desc:"Lift inspections and approvals in Rajasthan.", count:"Manual / Offline", url:"https://energy.rajasthan.gov.in" },
+  { name:"Uttar Pradesh – Electrical Inspectorate", icon:"🏛", desc:"UPEI – lift registration in Uttar Pradesh.", count:"Manual / Offline", url:"https://upei.up.gov.in" },
+  { name:"West Bengal – CEI", icon:"🏛", desc:"West Bengal WBCEI – lift safety & licensing.", count:"Manual / Offline", url:"https://wbcei.in" },
+  { name:"Andhra Pradesh – Electrical Inspectorate", icon:"🏛", desc:"Lift licensing & inspections in Andhra Pradesh.", count:"Manual / Offline", url:"https://ap.gov.in" },
+  { name:"Telangana – Electrical Inspectorate", icon:"🏛", desc:"Lift safety approvals in Telangana.", count:"Manual / Offline", url:"https://ts.gov.in" },
+  { name:"Odisha – Electrical Inspectorate", icon:"🏛", desc:"Lift registration & safety in Odisha.", count:"Manual / Offline", url:"https://odisha.gov.in" },
+  { name:"Bihar – Electrical Inspectorate", icon:"🏛", desc:"Lift licensing authorities in Bihar.", count:"Manual / Offline", url:"https://bihar.gov.in" },
+  { name:"Jharkhand – Electrical Inspectorate", icon:"🏛", desc:"Lift safety & licensing in Jharkhand.", count:"Manual / Offline", url:"https://jharkhand.gov.in" },
+  { name:"Punjab – Electrical Inspectorate", icon:"🏛", desc:"Lift approvals and licensing in Punjab.", count:"Manual / Offline", url:"https://punjab.gov.in" },
+  { name:"Haryana – Electrical Inspectorate", icon:"🏛", desc:"Lift registration and inspection in Haryana.", count:"Manual / Offline", url:"https://haryana.gov.in" },
+  { name:"Himachal Pradesh – Electrical Inspectorate", icon:"🏛", desc:"Lift safety licensing in Himachal Pradesh.", count:"Manual / Offline", url:"https://himachal.nic.in" },
+  { name:"Uttarakhand – Electrical Inspectorate", icon:"🏛", desc:"Lift licensing & inspections in Uttarakhand.", count:"Manual / Offline", url:"https://uk.gov.in" },
+  { name:"Goa – Electrical Inspectorate", icon:"🏛", desc:"Lift registration & safety approvals in Goa.", count:"Manual / Offline", url:"https://goa.gov.in" },
+  { name:"Assam – Electrical Inspectorate", icon:"🏛", desc:"Lift licensing and inspections in Assam.", count:"Manual / Offline", url:"https://assam.gov.in" },
+  { name:"Jammu & Kashmir – Electrical Inspectorate", icon:"🏛", desc:"Lift safety in Jammu & Kashmir UT.", count:"Manual / Offline", url:"https://jkgov.in" },
+  { name:"Chandigarh – Electrical Inspectorate", icon:"🏛", desc:"Lift licensing in Chandigarh UT.", count:"Manual / Offline", url:"https://chandigarh.gov.in" },
+  { name:"Puducherry – Electrical Inspectorate", icon:"🏛", desc:"Lift registration & safety in Puducherry UT.", count:"Manual / Offline", url:"https://py.gov.in" },
+  { name:"Ladakh – Electrical Inspectorate", icon:"🏛", desc:"Lift licensing in Ladakh UT.", count:"Manual / Offline", url:"https://ladakh.gov.in" },
+];
+
+/* ===================== JOB PORTALS ===================== */
+const jobPlatforms = [
+  { name:"LinkedIn Jobs", icon:"💼", desc:"World's largest professional network.", count:"90 Crore+ Members", url:"https://www.linkedin.com/jobs" },
+  { name:"Internshala", icon:"🎓", desc:"India's top platform for internships and fresher jobs.", count:"1 Crore+ Students", url:"https://internshala.com" },
+  { name:"Naukri.com", icon:"🔍", desc:"India's No.1 job portal.", count:"7 Crore+ Candidates", url:"https://www.naukri.com" },
+  { name:"Monster India", icon:"👾", desc:"Global job search with strong India presence.", count:"Pan-India Listings", url:"https://www.monsterindia.com" },
+  { name:"Indeed India", icon:"📋", desc:"World's most visited job site.", count:"25 Crore+ Jobs", url:"https://in.indeed.com" },
+  { name:"Glassdoor India", icon:"🪟", desc:"Job portal with company reviews and salary insights.", count:"1 Crore+ Reviews", url:"https://www.glassdoor.co.in" },
+  { name:"TimesJobs", icon:"⏰", desc:"Times Group job portal.", count:"40 Lakh+ Jobs", url:"https://www.timesjobs.com" },
+  { name:"Shine.com", icon:"✨", desc:"HT Media job portal — engineering & ITI holders.", count:"30 Lakh+ Jobs", url:"https://www.shine.com" },
+  { name:"Freshersworld", icon:"🎯", desc:"Platform for freshers and ITI-certified trainees.", count:"35 Lakh+ Freshers", url:"https://www.freshersworld.com" },
+  { name:"Placement India", icon:"📌", desc:"Mid-level and senior engineering professionals.", count:"20 Lakh+ Profiles", url:"https://www.placementindia.com" },
+  { name:"UpGrad Campus", icon:"🏆", desc:"Campus graduates — engineering and diploma candidates.", count:"Tier-1 Colleges", url:"https://www.upgradcampus.com" },
+  { name:"Apna Jobs", icon:"🤝", desc:"Blue-collar platform for fitters and technicians.", count:"5 Crore+ Workers", url:"https://apna.co" },
+  { name:"WorkIndia", icon:"🏗", desc:"Mobile-first blue-collar platform — ITI technicians.", count:"1 Crore+ Workers", url:"https://www.workindia.in" },
+  { name:"Hirect", icon:"🚀", desc:"Direct hiring platform — no middlemen.", count:"Fast & Direct", url:"https://hirect.in" },
+  { name:"Instahyre", icon:"⚡", desc:"AI-powered hiring — quality engineering candidates.", count:"AI-Matched Jobs", url:"https://www.instahyre.com" },
+  { name:"CutShort", icon:"🎯", desc:"Engineering talent — smart screening.", count:"Smart Matching", url:"https://cutshort.io" },
+  { name:"AngelList Talent", icon:"🦋", desc:"Startup-focused hiring.", count:"Startup Jobs", url:"https://angel.co" },
+  { name:"Foundit", icon:"🔎", desc:"Formerly Monster India — AI-matched candidates.", count:"AI-Powered", url:"https://www.foundit.in" },
+  { name:"JobHai", icon:"📍", desc:"Hyperlocal blue-collar platform — by city and area.", count:"City-wise Listings", url:"https://www.jobhai.com" },
+  { name:"Jooble India", icon:"🌐", desc:"Job aggregator pulling listings from all Indian portals.", count:"Aggregated Jobs", url:"https://in.jooble.org" },
+  { name:"LetsIntern", icon:"🎒", desc:"Internship marketplace for technical stints.", count:"Tech Internships", url:"https://www.letsintern.com" },
+  { name:"Youth4Work", icon:"👷", desc:"Youth employment with skill assessments.", count:"Youth-Focused", url:"https://www.youth4work.com" },
+  { name:"CareerJet India", icon:"🔗", desc:"Job search engine — aggregates thousands of listings.", count:"50 Lakh+ Jobs", url:"https://www.careerjet.co.in" },
+  { name:"SimplyHired India", icon:"📄", desc:"Simple job search with salary data.", count:"Pan-India Reach", url:"https://www.simplyhired.co.in" },
+  { name:"JobStreet India", icon:"🌏", desc:"SEEK-backed — Asia-Pacific network.", count:"Asia-Pacific Network", url:"https://www.jobstreet.com" },
+];
+
+/* ===================== COMPANY PORTALS ===================== */
+const companyPortals = [
+  { name:"Opel Lifts Pvt. Ltd.", icon:"🏢", desc:"Pune – passenger, hospital, capsule lifts.", count:"Pune, Maharashtra", url:"http://www.opellifts.com" },
+  { name:"Emirates Elevators", icon:"🏢", desc:"Vapi – industrial & domestic lifts.", count:"Vapi, Gujarat", url:"http://www.emirateselevators.com" },
+  { name:"Kohinoor Elevators Pvt. Ltd.", icon:"🏢", desc:"Thane – fabrication, installation, maintenance.", count:"Thane, Maharashtra", url:"http://www.kohinoorelevators.com" },
+  { name:"Everest Elevators", icon:"🏢", desc:"Bengaluru – installation, modernization, AMC.", count:"Bengaluru, Karnataka", url:"http://www.everestelevators.com" },
+  { name:"Aliens Elevators", icon:"🏢", desc:"Chennai – home, hydraulic, panoramic lifts.", count:"Chennai, Tamil Nadu", url:"http://www.alienselevators.com" },
+  { name:"Orange City Elevators", icon:"🏢", desc:"Nagpur – passenger & home lifts.", count:"Nagpur, Maharashtra", url:"http://www.orangecityelevators.com" },
+  { name:"Eon Elevators Pvt. Ltd.", icon:"🏢", desc:"Ahmedabad – passenger lift installation.", count:"Ahmedabad, Gujarat", url:"http://www.eonelevators.com" },
+  { name:"Excellent Elevators & Suppliers", icon:"🏢", desc:"Kochi – stainless steel home lifts.", count:"Kochi, Kerala", url:"http://www.excellentelevators.com" },
+  { name:"Quest Elevators Company", icon:"🏢", desc:"Ambala – installation & AMC services.", count:"Ambala, Haryana", url:"http://www.questelevators.com" },
+  { name:"Aachal Electricals & Elevators", icon:"🏢", desc:"Mumbai – subcontractor services.", count:"Mumbai, Maharashtra", url:"http://www.aachalelevators.com" },
+  { name:"Spire Elevators", icon:"🏢", desc:"Delhi – home & passenger lifts.", count:"Delhi", url:"http://www.spireelevators.com" },
+  { name:"Flying Machine Elevator Industries", icon:"🏢", desc:"Pune – gearless passenger lifts.", count:"Pune, Maharashtra", url:"http://www.flyingmachineelevators.com" },
+  { name:"A V Elevator", icon:"🏢", desc:"Ambala – installation & AMC.", count:"Ambala, Haryana", url:"http://www.avelevator.com" },
+];
+
+const enc = encodeURIComponent;
+
+/* ===================== USER AUTH ===================== */
+let currentUser = null;
+
+function loadUser() {
+  const saved = localStorage.getItem('ki_user');
+  if (saved) { currentUser = JSON.parse(saved); updateNavUI(); }
+}
+function saveUser(user) {
+  currentUser = user;
+  localStorage.setItem('ki_user', JSON.stringify(user));
+  updateNavUI();
+}
+function updateNavUI() {
+  const loginBtn = document.getElementById('loginNavBtn');
+  const userMenuNav = document.getElementById('userMenuNav');
+  const navAvatarPh = document.getElementById('navAvatarPh');
+  if (currentUser) {
+    loginBtn.style.display = 'none';
+    userMenuNav.style.display = 'block';
+    navAvatarPh.textContent = (currentUser.name || currentUser.email || 'U').charAt(0).toUpperCase();
+    document.getElementById('ddName').textContent = currentUser.name || 'User';
+    document.getElementById('ddEmail').textContent = currentUser.email || '';
+  } else {
+    loginBtn.style.display = 'flex';
+    userMenuNav.style.display = 'none';
+  }
+}
+function toggleUserDropdown() { document.getElementById('userDropdown').classList.toggle('open'); }
+document.addEventListener('click', e => {
+  const dd = document.getElementById('userDropdown');
+  const ph = document.getElementById('navAvatarPh');
+  if (dd && ph && !dd.contains(e.target) && !ph.contains(e.target)) dd.classList.remove('open');
+});
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+function switchToRegister() {
+  document.getElementById('emailLoginSection').style.display = 'none';
+  document.getElementById('emailRegisterSection').style.display = 'block';
+  document.getElementById('loginModalSub').textContent = 'Create your KONEIndia account';
+}
+function switchToLogin() {
+  document.getElementById('emailRegisterSection').style.display = 'none';
+  document.getElementById('emailLoginSection').style.display = 'block';
+  document.getElementById('loginModalSub').textContent = 'Sign in to access all features';
+}
+function loginWithGoogle() {
+  const user = { name:"Rajesh Kumar", email:"rajesh.kumar@gmail.com", photo:null, provider:"google", joinedAt: new Date().toLocaleString('en-IN'), id:'g_'+Date.now() };
+  saveUser(user); closeModal('loginModal'); showToast('✅ Signed in with Google as ' + user.name);
+}
+function loginWithEmail() {
+  const email = document.getElementById('loginEmail').value.trim();
+  const password = document.getElementById('loginPassword').value.trim();
+  if (!email || !password) { alert('Please enter email and password.'); return; }
+  const users = JSON.parse(localStorage.getItem('ki_users') || '[]');
+  const found = users.find(u => u.email === email && u.password === password);
+  if (!found) { alert('Invalid credentials. Please check or create a new account.'); return; }
+  const user = {...found}; delete user.password;
+  saveUser(user); closeModal('loginModal'); showToast('✅ Signed in as ' + (user.name || user.email));
+}
+function registerWithEmail() {
+  const name = document.getElementById('regName').value.trim();
+  const email = document.getElementById('regEmail').value.trim();
+  const password = document.getElementById('regPassword').value.trim();
+  if (!name || !email || !password) { alert('Please fill all fields.'); return; }
+  const users = JSON.parse(localStorage.getItem('ki_users') || '[]');
+  if (users.find(u => u.email === email)) { alert('An account with this email already exists.'); return; }
+  const newUser = { id:'e_'+Date.now(), name, email, password, provider:'email', joinedAt:new Date().toLocaleString('en-IN') };
+  users.push(newUser);
+  localStorage.setItem('ki_users', JSON.stringify(users));
+  const u = {...newUser}; delete u.password;
+  saveUser(u); closeModal('loginModal'); showToast('✅ Account created! Welcome, ' + name + '!');
+}
+function logoutUser() {
+  localStorage.removeItem('ki_user'); currentUser = null; updateNavUI();
+  document.getElementById('userDropdown').classList.remove('open'); showToast('👋 Signed out successfully.');
+}
+function openProfileModal() {
+  document.getElementById('userDropdown').classList.remove('open');
+  const u = currentUser;
+  document.getElementById('profileModalBody').innerHTML = `
+    <div class="profile-section">
+      <div class="profile-avatar-big-ph">${(u.name||u.email||'U').charAt(0).toUpperCase()}</div>
+      <div>
+        <div class="profile-name">${u.name||'User'}</div>
+        <div class="profile-email-sm">${u.email||''}</div>
+        <div class="profile-meta">Member since ${u.joinedAt||'Recently'} · ${u.provider==='google'?'🔵 Google Account':'📧 Email Account'}</div>
+      </div>
+    </div>
+    <div style="margin-bottom:16px;">
+      <div class="profile-field"><label>Full Name</label><input type="text" id="pu_name" value="${u.name||''}" placeholder="Your full name"></div>
+      <div class="profile-field"><label>Mobile Number</label><input type="tel" id="pu_phone" value="${u.phone||''}" placeholder="+91 XXXXX XXXXX"></div>
+      <div class="profile-field"><label>City</label><input type="text" id="pu_city" value="${u.city||''}" placeholder="Your city"></div>
+      <div class="profile-field"><label>Company / Firm</label><input type="text" id="pu_company" value="${u.company||''}" placeholder="Your company name"></div>
+      <div class="profile-field"><label>About / Bio</label><textarea id="pu_bio" placeholder="Brief description of your skills and experience">${u.bio||''}</textarea></div>
+    </div>
+    <button class="profile-save" onclick="saveProfile()">💾 Save Profile</button>
+  `;
+  openModal('profileModal');
+}
+function saveProfile() {
+  const updates = {
+    name: document.getElementById('pu_name').value.trim(),
+    phone: document.getElementById('pu_phone').value.trim(),
+    city: document.getElementById('pu_city').value.trim(),
+    company: document.getElementById('pu_company').value.trim(),
+    bio: document.getElementById('pu_bio').value.trim(),
+  };
+  saveUser({...currentUser, ...updates});
+  if (currentUser.provider === 'email') {
+    const users = JSON.parse(localStorage.getItem('ki_users') || '[]');
+    const idx = users.findIndex(u => u.email === currentUser.email);
+    if (idx !== -1) { users[idx] = {...users[idx], ...updates}; localStorage.setItem('ki_users', JSON.stringify(users)); }
+  }
+  closeModal('profileModal'); showToast('✅ Profile saved successfully!');
+}
+function showToast(msg) {
+  let t = document.getElementById('ki_toast');
+  if (!t) {
+    t = document.createElement('div');
+    t.id = 'ki_toast';
+    t.style.cssText = 'position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#1a1a2e;color:#fff;padding:12px 24px;border-radius:10px;font-size:14px;font-weight:700;z-index:9999;box-shadow:0 8px 32px rgba(0,0,0,0.3);transition:opacity 0.3s;';
+    document.body.appendChild(t);
+  }
+  t.textContent = msg; t.style.opacity = '1';
+  setTimeout(() => { t.style.opacity = '0'; }, 3200);
+}
+
+/* ===================== B2B RESULTS ===================== */
+let lastSearchState = '';
+let lastSearchCity = '';
+
+function renderB2BResults(state, city) {
+  lastSearchState = state;
+  lastSearchCity = city;
+  const location = city || state || 'India';
+  const query = 'lift elevator contractor' + (city ? ' ' + city : (state ? ' ' + state : ''));
+  const locationLabel = city ? `${city}${state ? ', ' + state : ''}` : (state ? state : 'Pan-India');
+  const results = b2bPlatforms.map(p => ({ ...p, liveUrl: p.searchUrl(query, location) }));
+  document.getElementById('resultCount').textContent = `(${results.length} platforms)`;
+  document.getElementById('b2bResultsArea').innerHTML = `
+    <div style="background:#e8f0fe; border:1.5px solid #c5d3f5; border-radius:10px; padding:11px 16px; margin-bottom:14px; font-size:13px; color:#1a3a8e; font-weight:600; display:flex; align-items:center; gap:8px;">
+      <span style="font-size:18px;">📍</span>
+      Showing <strong>${results.length} B2B platforms</strong> for <strong>${locationLabel}</strong>. Click <strong>Visit</strong> to open the platform directly.
+    </div>
+    <div class="b2b-results-grid">
+      ${results.map(p => `
+        <div class="b2b-result-card">
+          <div class="b2b-card-top">
+            <div class="b2b-card-left">
+              <div class="b2b-card-icon">${p.icon}</div>
+              <div>
+                <div class="b2b-card-name">${p.name}</div>
+                <div class="b2b-card-loc">📍 ${locationLabel}</div>
+              </div>
+            </div>
+            <a class="b2b-visit-btn" href="${p.liveUrl}" target="_blank" rel="noopener noreferrer">Visit →</a>
+          </div>
+          <div class="b2b-card-count">📊 ${p.count}</div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+function doSearch() {
+  const state = document.getElementById('searchState').value;
+  const city = document.getElementById('searchCity').value;
+  renderB2BResults(state, city);
+  document.getElementById('listings').scrollIntoView({behavior:'smooth'});
+}
+function quickSearchState(state) {
+  document.getElementById('searchState').value = state;
+  updateCityDropdown();
+  renderB2BResults(state, '');
+  document.getElementById('listings').scrollIntoView({behavior:'smooth'});
+}
+function filterByState(state) {
+  document.getElementById('searchState').value = state;
+  updateCityDropdown();
+  renderB2BResults(state, '');
+  document.getElementById('listings').scrollIntoView({behavior:'smooth'});
+}
+function applyFilters() {
+  const state = document.getElementById('filterState').value;
+  const city = document.getElementById('filterCity').value;
+  renderB2BResults(state, city);
+}
+
+/* ===== RENDER STATES ===== */
+function renderStatesHero() {
+  document.getElementById('statesHeroGrid').innerHTML = states.map(s => `
+    <div class="state-chip" onclick="filterByState('${s.name}')">
+      <span class="sc-name">${s.name}</span>
+      <span class="sc-count">${s.count}</span>
+    </div>
+  `).join('');
+}
+
+/* ===== RENDER PLATFORMS SECTION ===== */
+function renderPlatforms(filter) {
+  filter = filter || 'all';
+  let data = [];
+  if (filter === 'b2b' || filter === 'all') data = data.concat(b2bPlatforms.map(p => ({...p, category:'b2b'})));
+  if (filter === 'gov' || filter === 'all') data = data.concat(govPortals.map(p => ({...p, category:'gov'})));
+  if (filter === 'job' || filter === 'all') data = data.concat(jobPlatforms.map(p => ({...p, category:'job'})));
+  if (filter === 'company' || filter === 'all') data = data.concat(companyPortals.map(p => ({...p, category:'company'})));
+  const badgeLabel = { b2b:'B2B Market', gov:'Govt Portal', job:'Job Portal', company:'Company' };
+  document.getElementById('platformsGrid').innerHTML = data.map(p => `
+    <div class="platform-card">
+      <div class="platform-icon">${p.icon}</div>
+      <div class="platform-name">${p.name}</div>
+      <div class="platform-desc">${p.desc}</div>
+      <span class="platform-count">📊 ${p.count}</span>
+      <span class="platform-badge ${p.category}">${badgeLabel[p.category]}</span>
+      <a class="platform-visit-btn" href="${p.url}" target="_blank" rel="noopener noreferrer">🔗 Visit Platform →</a>
+    </div>
+  `).join('');
+}
+function switchPlatformTab(btn, type) {
+  document.querySelectorAll('.ptab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderPlatforms(type);
+}
+
+/* ===== LIVE SEARCH MODAL ===== */
+function openLiveSearch() {
+  const state = document.getElementById('searchState').value || '';
+  const city = document.getElementById('searchCity').value || '';
+  const location = city || state || 'India';
+  const query = 'lift elevator contractor' + (city ? ' ' + city : (state ? ' ' + state : ''));
+  const locationLabel = city ? `${city}${state ? ', ' + state : ''}` : (state || 'Pan-India');
+  document.getElementById('liveSearchQueryBox').innerHTML = `🔎 Location: <strong>${locationLabel}</strong>`;
+  const topPlatforms = [
+    { name:"IndiaMART", icon:"🏭", type:"B2B Market", url:b2bPlatforms[0].searchUrl(query, location) },
+    { name:"Justdial", icon:"📞", type:"B2B / Local Search", url:b2bPlatforms[14].searchUrl(query, location) },
+    { name:"Sulekha", icon:"🔍", type:"Service Marketplace", url:b2bPlatforms[15].searchUrl(query, location) },
+    { name:"TradeIndia", icon:"🔩", type:"B2B Market", url:b2bPlatforms[1].searchUrl(query, location) },
+    { name:"ExportersIndia", icon:"🌐", type:"B2B Market", url:b2bPlatforms[2].searchUrl(query, location) },
+    { name:"Go4WorldBusiness", icon:"📤", type:"B2B Market", url:b2bPlatforms[10].searchUrl(query, location) },
+    { name:"IndustryBuying", icon:"⚙️", type:"B2B Market", url:b2bPlatforms[16].searchUrl(query, location) },
+    { name:"Moglix", icon:"🔧", type:"B2B Market", url:b2bPlatforms[6].searchUrl(query, location) },
+    { name:"Pepagora", icon:"🤝", type:"B2B Market", url:b2bPlatforms[9].searchUrl(query, location) },
+    { name:"Amazon Business", icon:"🛒", type:"B2B Market", url:b2bPlatforms[3].searchUrl(query, location) },
+    { name:"TradeFord India", icon:"📋", type:"B2B Market", url:b2bPlatforms[21].searchUrl(query, location) },
+    { name:"BazarA2Z", icon:"🛒", type:"B2B Market", url:b2bPlatforms[20].searchUrl(query, location) },
+  ];
+  document.getElementById('liveSearchGrid').innerHTML = topPlatforms.map(p => `
+    <div class="live-item">
+      <div class="live-item-left">
+        <div class="live-item-icon">${p.icon}</div>
+        <div>
+          <div class="live-item-name">${p.name}</div>
+          <div class="live-item-type">${p.type} · ${locationLabel}</div>
+        </div>
+      </div>
+      <a class="live-open-btn" href="${p.url}" target="_blank" rel="noopener noreferrer">Open →</a>
+    </div>
+  `).join('');
+  openModal('liveSearchModal');
+}
+
+/* ===== INIT ===== */
+renderStatesHero();
+renderB2BResults('', '');
+renderPlatforms('all');
+loadUser();
+</script>
+</body>
+</html>
